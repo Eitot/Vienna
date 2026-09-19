@@ -2381,6 +2381,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOL_FRAMEWORKS = AppKit;
 				AUTOMATION_APPLE_EVENTS = YES;
+				CLANG_ANALYZER_OTHER_FLAGS = "-analyzer-tidy-checker=readability-braces-around-statements -analyzer-tidy-checker=readability-misleading-indentation";
 				CLANG_UNDEFINED_BEHAVIOR_SANITIZER_INTEGER = YES;
 				CLANG_UNDEFINED_BEHAVIOR_SANITIZER_NULLABILITY = YES;
 				CODE_SIGN_ENTITLEMENTS = Vienna/Vienna.entitlements;
@@ -2420,8 +2421,6 @@
 					"-Wmissing-variable-declarations",
 					"-Woverriding-method-mismatch",
 					"-Wunused-macros",
-					"-Xclang",
-					"-analyzer-tidy-checker=readability-braces-around-statements,readability-misleading-indentation",
 					"-Werror=unguarded-availability",
 				);
 			};
@@ -2435,6 +2434,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOL_FRAMEWORKS = AppKit;
 				AUTOMATION_APPLE_EVENTS = YES;
+				CLANG_ANALYZER_OTHER_FLAGS = "-analyzer-tidy-checker=readability-braces-around-statements -analyzer-tidy-checker=readability-misleading-indentation";
 				CLANG_UNDEFINED_BEHAVIOR_SANITIZER_INTEGER = YES;
 				CLANG_UNDEFINED_BEHAVIOR_SANITIZER_NULLABILITY = YES;
 				CODE_SIGN_ENTITLEMENTS = Vienna/Vienna.entitlements;
@@ -2466,8 +2466,6 @@
 					"-Wmissing-variable-declarations",
 					"-Woverriding-method-mismatch",
 					"-Wunused-macros",
-					"-Xclang",
-					"-analyzer-tidy-checker=readability-braces-around-statements,readability-misleading-indentation",
 					"-Werror=unguarded-availability",
 				);
 			};
