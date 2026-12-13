@@ -25,9 +25,9 @@
 #import "Preferences.h"
 #import "HelperFunctions.h"
 #import "StringExtensions.h"
-#import "FeedListConstants.h"
+#import "FolderListCellView.h"
+#import "FolderListConstants.h"
 #import "FolderView.h"
-#import "FeedListCellView.h"
 #import "OpenReader.h"
 #import "Database.h"
 #import "TreeNode.h"
@@ -35,7 +35,6 @@
 #import "SubscriptionModel.h"
 #import "Vienna-Swift.h"
 
-NSString * const MAPref_FeedListSizeMode = @"FeedListSizeMode";
 NSString * const MAPref_ShowFeedsWithUnreadItemsInBold = @"ShowFeedsWithUnreadItemsInBold";
 
 static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
@@ -95,7 +94,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
 	[self.outlineView sizeLastColumnToFit];
 
     NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
-    [self updateCellSize:[userDefaults integerForKey:MAPref_FeedListSizeMode]];
+    [self updateCellSize:[userDefaults integerForKey:MAPref_FolderListSizeMode]];
 
 	// Register for dragging
 	[self.outlineView registerForDraggedTypes:@[VNAPasteboardTypeFolderList, VNAPasteboardTypeWebURLsWithTitles, NSPasteboardTypeString]];
@@ -121,7 +120,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
     [nc addObserver:self selector:@selector(handleOpenReaderFolderChange:) name:MA_Notify_OpenReaderFolderChange object:nil];
 
     [userDefaults addObserver:self
-                   forKeyPath:MAPref_FeedListSizeMode
+                   forKeyPath:MAPref_FolderListSizeMode
                       options:0
                       context:VNAFoldersTreeObserverContext];
     [userDefaults addObserver:self
@@ -140,7 +139,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
 
     NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
     [userDefaults removeObserver:self
-                      forKeyPath:MAPref_FeedListSizeMode
+                      forKeyPath:MAPref_FolderListSizeMode
                          context:VNAFoldersTreeObserverContext];
     [userDefaults removeObserver:self
                       forKeyPath:MAPref_ShowFeedsWithUnreadItemsInBold
@@ -811,7 +810,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
 
 		[self.outlineView selectRowIndexes:[NSIndexSet indexSetWithIndex:(NSUInteger)rowIndex] byExtendingSelection:NO];
 		NSInteger columnIndex = [self.outlineView columnWithIdentifier:@"folderColumns"];
-        VNAFeedListCellView * cellView = [self.outlineView viewAtColumn:columnIndex row:rowIndex makeIfNecessary:NO];
+        VNAFolderListCellView * cellView = [self.outlineView viewAtColumn:columnIndex row:rowIndex makeIfNecessary:NO];
         cellView.textField.editable = YES;
 		[self.outlineView editColumn:columnIndex row:rowIndex withEvent:nil select:YES];
 	}
@@ -1080,8 +1079,8 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
         return;
     }
 
-    if ([keyPath isEqualToString:MAPref_FeedListSizeMode]) {
-        [self updateCellSize:[userDefaults integerForKey:MAPref_FeedListSizeMode]];
+    if ([keyPath isEqualToString:MAPref_FolderListSizeMode]) {
+        [self updateCellSize:[userDefaults integerForKey:MAPref_FolderListSizeMode]];
         return;
     }
     if ([keyPath isEqualToString:MAPref_ShowFeedsWithUnreadItemsInBold]) {
@@ -1094,16 +1093,16 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
     }
 }
 
-- (void)updateCellSize:(VNAFeedListSizeMode)size
+- (void)updateCellSize:(VNAFolderListSizeMode)size
 {
     switch (size) {
-    case VNAFeedListSizeModeTiny:
-    case VNAFeedListSizeModeSmall:
-    case VNAFeedListSizeModeMedium:
+    case VNAFolderListSizeModeTiny:
+    case VNAFolderListSizeModeSmall:
+    case VNAFolderListSizeModeMedium:
         self.outlineView.sizeMode = size;
         break;
     default:
-        self.outlineView.sizeMode = VNAFeedListSizeModeDefault;
+        self.outlineView.sizeMode = VNAFolderListSizeModeDefault;
     }
 
     self.outlineView.rowHeight = [self.outlineView rowHeightForSize:size];
@@ -1327,7 +1326,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
 
 - (CGFloat)outlineView:(NSOutlineView *)outlineView heightOfRowByItem:(id)item
 {
-    VNAFeedListSizeMode size = self.outlineView.sizeMode;
+    VNAFolderListSizeMode size = self.outlineView.sizeMode;
     return [self.outlineView rowHeightForSize:size];
 }
 
@@ -1339,7 +1338,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
         return nil;
     }
 
-    VNAFeedListCellView *cellView = [outlineView makeViewWithIdentifier:VNAFeedListCellViewIdentifier owner:self];
+    VNAFolderListCellView *cellView = [outlineView makeViewWithIdentifier:VNAFolderListCellViewIdentifier owner:self];
     TreeNode *node = (TreeNode *)item;
     if (!node && node == self.rootNode) {
         node = self.rootNode;
@@ -1415,7 +1414,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
     }
 
     NSInteger rowIndex = [folderView rowForItem:node];
-    VNAFeedListCellView *cellView = [folderView viewAtColumn:0
+    VNAFolderListCellView *cellView = [folderView viewAtColumn:0
                                                          row:rowIndex
                                              makeIfNecessary:NO];
     // This block allows the accessor to query whether implicit animations are
@@ -1444,7 +1443,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
     }
 
     NSInteger rowIndex = [folderView rowForItem:node];
-    VNAFeedListCellView *cellView = [folderView viewAtColumn:0
+    VNAFolderListCellView *cellView = [folderView viewAtColumn:0
                                                          row:rowIndex
                                              makeIfNecessary:NO];
     // This block allows the accessor to query whether implicit animations are

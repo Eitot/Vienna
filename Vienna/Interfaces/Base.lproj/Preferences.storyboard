@@ -397,18 +397,18 @@
                                 </connections>
                             </button>
                             <stackView distribution="fill" orientation="horizontal" alignment="firstBaseline" horizontalStackHuggingPriority="750" verticalStackHuggingPriority="750" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="tK3-5S-9SP">
-                                <rect key="frame" x="20" y="191" width="200" height="20"/>
+                                <rect key="frame" x="20" y="191" width="208" height="20"/>
                                 <subviews>
                                     <textField horizontalHuggingPriority="251" verticalHuggingPriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="q8t-wy-Ugs">
-                                        <rect key="frame" x="-2" y="3" width="115" height="16"/>
-                                        <textFieldCell key="cell" lineBreakMode="clipping" title="Feed list font size:" id="Sxj-Uk-jhk">
+                                        <rect key="frame" x="-2" y="3" width="123" height="16"/>
+                                        <textFieldCell key="cell" lineBreakMode="clipping" title="Folder list font size:" id="Sxj-Uk-jhk">
                                             <font key="font" metaFont="system"/>
                                             <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
                                             <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                                         </textFieldCell>
                                     </textField>
                                     <popUpButton verticalHuggingPriority="750" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="UJ1-aI-Ymi">
-                                        <rect key="frame" x="116" y="-4" width="88" height="25"/>
+                                        <rect key="frame" x="124" y="-4" width="88" height="25"/>
                                         <popUpButtonCell key="cell" type="push" title="Small" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" tag="1" imageScaling="proportionallyDown" inset="2" selectedItem="hd4-wx-xuK" id="udV-8g-re2">
                                             <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
                                             <font key="font" metaFont="menu"/>
@@ -421,7 +421,7 @@
                                             </menu>
                                         </popUpButtonCell>
                                         <connections>
-                                            <binding destination="ecW-rA-cY4" name="selectedTag" keyPath="values.FeedListSizeMode" id="Czh-iI-YCY"/>
+                                            <binding destination="ecW-rA-cY4" name="selectedTag" keyPath="values.FolderListSizeMode" id="F06-i8-CfV"/>
                                         </connections>
                                     </popUpButton>
                                 </subviews>
@@ -445,8 +445,8 @@
                                 </connections>
                             </button>
                             <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="mm1-tH-CAy">
-                                <rect key="frame" x="18" y="144" width="412" height="18"/>
-                                <buttonCell key="cell" type="check" title="Show website icons in the feed list" bezelStyle="regularSquare" imagePosition="left" inset="2" id="dkm-xW-4If">
+                                <rect key="frame" x="18" y="144" width="243" height="18"/>
+                                <buttonCell key="cell" type="check" title="Show website icons in the folder list" bezelStyle="regularSquare" imagePosition="left" inset="2" id="dkm-xW-4If">
                                     <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
                                     <font key="font" metaFont="system"/>
                                 </buttonCell>
@@ -531,7 +531,7 @@
                             </comboBox>
                         </subviews>
                         <constraints>
-                            <constraint firstAttribute="trailing" secondItem="mm1-tH-CAy" secondAttribute="trailing" constant="20" symbolic="YES" id="2qS-U0-P7r"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="mm1-tH-CAy" secondAttribute="trailing" constant="20" symbolic="YES" id="2qS-U0-P7r"/>
                             <constraint firstItem="5dd-GM-M3b" firstAttribute="leading" secondItem="1RP-By-TQq" secondAttribute="trailing" constant="8" symbolic="YES" id="3sv-xp-ven"/>
                             <constraint firstItem="mm1-tH-CAy" firstAttribute="leading" secondItem="57X-N5-EiK" secondAttribute="leading" constant="20" symbolic="YES" id="4Dp-54-OMC"/>
                             <constraint firstItem="1fA-eb-j2c" firstAttribute="leading" secondItem="57X-N5-EiK" secondAttribute="leading" constant="20" symbolic="YES" id="5Cx-N8-UyJ"/>

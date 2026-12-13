@@ -23,15 +23,15 @@
 #import <os/log.h>
 
 #import "AppController.h"
-#import "FeedListCellView.h"
+#import "FolderListCellView.h"
 #import "FoldersFilterable.h"
 #import "NSResponder+EventHandler.h"
 
 #define VNA_LOG os_log_create("--", "FolderView")
 
-VNAFeedListRowHeight const VNAFeedListRowHeightTiny = 20.0;
-VNAFeedListRowHeight const VNAFeedListRowHeightSmall = 24.0;
-VNAFeedListRowHeight const VNAFeedListRowHeightMedium = 28.0;
+VNAFolderListRowHeight const VNAFolderListRowHeightTiny = 20.0;
+VNAFolderListRowHeight const VNAFolderListRowHeightSmall = 24.0;
+VNAFolderListRowHeight const VNAFolderListRowHeightMedium = 28.0;
 
 @interface FolderView ()
 
@@ -73,7 +73,7 @@ VNAFeedListRowHeight const VNAFeedListRowHeightMedium = 28.0;
     // is selected and the user right clicks on the cell to open the menu. Since
     // this is unwanted behavior, the right click should simply be ignored.
     if ([((id<NSUserInterfaceItemIdentification>)responder).identifier
-            isEqualToString:VNAFeedListCellViewTextFieldIdentifier] &&
+            isEqualToString:VNAFolderListCellViewTextFieldIdentifier] &&
         event.type == NSEventTypeRightMouseDown) {
         return NO;
     }
@@ -82,7 +82,7 @@ VNAFeedListRowHeight const VNAFeedListRowHeightMedium = 28.0;
     // behave like a view instead of a button. The clicks will fall through to
     // enclosing outline-view cell instead.
     if ([((id<NSUserInterfaceItemIdentification>)responder).identifier
-            isEqualToString:VNAFeedListCellViewCountButtonIdentifier]) {
+            isEqualToString:VNAFolderListCellViewCountButtonIdentifier]) {
         return NO;
     }
 
@@ -151,7 +151,7 @@ VNAFeedListRowHeight const VNAFeedListRowHeightMedium = 28.0;
 
 // MARK: Methods
 
-- (CGFloat)rowHeightForSize:(VNAFeedListSizeMode)sizeMode
+- (CGFloat)rowHeightForSize:(VNAFolderListSizeMode)sizeMode
 {
     // As of macOS 11 no inter-cell spacing is applied. Since the row heights
     // (see below) were based on macOS 11+, they look taller on older systems
@@ -159,12 +159,12 @@ VNAFeedListRowHeight const VNAFeedListRowHeightMedium = 28.0;
     CGFloat cellSpacing = self.intercellSpacing.height;
 
     switch (sizeMode) {
-    case VNAFeedListSizeModeTiny:
-        return VNAFeedListRowHeightTiny - cellSpacing;
-    case VNAFeedListSizeModeSmall:
-        return VNAFeedListRowHeightSmall - cellSpacing;
-    case VNAFeedListSizeModeMedium:
-        return VNAFeedListRowHeightMedium - cellSpacing;
+    case VNAFolderListSizeModeTiny:
+        return VNAFolderListRowHeightTiny - cellSpacing;
+    case VNAFolderListSizeModeSmall:
+        return VNAFolderListRowHeightSmall - cellSpacing;
+    case VNAFolderListSizeModeMedium:
+        return VNAFolderListRowHeightMedium - cellSpacing;
     default:
         os_log_fault(VNA_LOG, "Invalid cell view size");
         return -1.0;

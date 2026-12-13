@@ -368,32 +368,32 @@
 -(void)setStatusBarVisible:(BOOL)flag				{ [Preferences standardPreferences].showStatusBar = flag; }
 -(void)setFilterBarVisible:(BOOL)flag				{ [Preferences standardPreferences].showFilterBar = flag; }
 
-- (VNAFeedListSizeMode)feedListSizeMode
+- (VNAFolderListSizeMode)folderListSizeMode
 {
     NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
-    NSInteger sizeMode = [defaults integerForKey:MAPref_FeedListSizeMode];
+    NSInteger sizeMode = [defaults integerForKey:MAPref_FolderListSizeMode];
     switch (sizeMode) {
-    case VNAFeedListSizeModeTiny:
-    case VNAFeedListSizeModeSmall:
-    case VNAFeedListSizeModeMedium:
+    case VNAFolderListSizeModeTiny:
+    case VNAFolderListSizeModeSmall:
+    case VNAFolderListSizeModeMedium:
         return sizeMode;
     default:
-        return VNAFeedListSizeModeDefault;
+        return VNAFolderListSizeModeDefault;
     }
 }
 
-- (void)setFeedListSizeMode:(VNAFeedListSizeMode)feedListSizeMode
+- (void)setFolderListSizeMode:(VNAFolderListSizeMode)folderListSizeMode
 {
-    switch (feedListSizeMode) {
-    case VNAFeedListSizeModeTiny:
-    case VNAFeedListSizeModeSmall:
-    case VNAFeedListSizeModeMedium:
+    switch (folderListSizeMode) {
+    case VNAFolderListSizeModeTiny:
+    case VNAFolderListSizeModeSmall:
+    case VNAFolderListSizeModeMedium:
         break;
     default:
         return;
     }
     NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
-    [defaults setInteger:feedListSizeMode forKey:MAPref_FeedListSizeMode];
+    [defaults setInteger:folderListSizeMode forKey:MAPref_FolderListSizeMode];
 }
 
 - (NSString *)articleListFontName

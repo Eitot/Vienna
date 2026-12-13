@@ -1,5 +1,5 @@
 //
-//  FeedListConstants.h
+//  FolderListConstants.h
 //  Vienna
 //
 //  Copyright 2022 Eitot
@@ -19,14 +19,14 @@
 
 @import Foundation;
 
-typedef NS_ENUM(NSInteger, VNAFeedListSizeMode) {
-    VNAFeedListSizeModeTiny = 1,
-    VNAFeedListSizeModeSmall = 2,
-    VNAFeedListSizeModeMedium = 3,
-    VNAFeedListSizeModeDefault = VNAFeedListSizeModeSmall
+typedef NS_ENUM(NSInteger, VNAFolderListSizeMode) {
+    VNAFolderListSizeModeTiny = 1,
+    VNAFolderListSizeModeSmall = 2,
+    VNAFolderListSizeModeMedium = 3,
+    VNAFolderListSizeModeDefault = VNAFolderListSizeModeSmall
 };
 
-typedef CGFloat VNAFeedListRowHeight NS_TYPED_ENUM;
-extern VNAFeedListRowHeight const VNAFeedListRowHeightTiny;
-extern VNAFeedListRowHeight const VNAFeedListRowHeightSmall;
-extern VNAFeedListRowHeight const VNAFeedListRowHeightMedium;
+typedef CGFloat VNAFolderListRowHeight NS_TYPED_ENUM;
+extern VNAFolderListRowHeight const VNAFolderListRowHeightTiny;
+extern VNAFolderListRowHeight const VNAFolderListRowHeightSmall;
+extern VNAFolderListRowHeight const VNAFolderListRowHeightMedium;

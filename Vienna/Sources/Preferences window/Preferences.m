@@ -27,7 +27,7 @@
 #import "ArticleListConstants.h"
 #import "Constants.h"
 #import "DownloadItem.h"
-#import "FeedListConstants.h"
+#import "FolderListConstants.h"
 #import "NSFileManager+Paths.h"
 #import "NSKeyedUnarchiver+Compatibility.h"
 #import "SearchMethod.h"
@@ -107,7 +107,7 @@ static NSString * const MA_FeedSourcesFolder_Name = @"Sources";
 		// Merge in the user preferences from the defaults.
 		NSDictionary * defaults = self.allocFactoryDefaults;
 		userPrefs = NSUserDefaults.standardUserDefaults;
-		[self migrateEncodedPreferences];
+		[self migratePreferences];
 		[userPrefs registerDefaults:defaults];
 
 		// Application-specific folder locations
@@ -264,12 +264,12 @@ static NSString * const MA_FeedSourcesFolder_Name = @"Sources";
     defaultValues[MAPref_AlwaysAcceptBetas] = boolNo;
     defaultValues[MAPref_UserAgentName] = @"Vienna";
     defaultValues[MAPref_UseRelativeDates] = boolYes;
-    defaultValues[MAPref_FeedListSizeMode] = [NSNumber numberWithInteger:VNAFeedListSizeModeSmall];
+    defaultValues[MAPref_FolderListSizeMode] = @(VNAFolderListSizeModeSmall);
 
 	return [defaultValues copy];
 }
 
-- (void)migrateEncodedPreferences
+- (void)migratePreferences
 {
     // Deprecated defaults keys. These were used in older versions of Vienna.
     NSString * const articleSortDescriptorsKey = @"ArticleSortDescriptors";
@@ -277,6 +277,7 @@ static NSString * const MA_FeedSourcesFolder_Name = @"Sources";
     NSString * const messageListFontKey = @"MessageListFont";
     NSString * const folderFontKey = @"FolderFont";
     NSString * const folderListFontKey = @"FolderListFont";
+    NSString * const feedListSizeModeKey = @"FeedListSizeMode";
 
     if ([userPrefs objectForKey:articleSortDescriptorsKey]) {
         NSData *archive = [self objectForKey:articleSortDescriptorsKey];
@@ -347,8 +348,8 @@ static NSString * const MA_FeedSourcesFolder_Name = @"Sources";
         NSFont *font = [NSUnarchiver unarchiveObjectWithData:archive];
 #pragma clang diagnostic pop
         if (font && font.pointSize <= 11.0) {
-            [userPrefs setInteger:VNAFeedListSizeModeTiny
-                           forKey:MAPref_FeedListSizeMode];
+            [userPrefs setInteger:VNAFolderListSizeModeTiny
+                           forKey:MAPref_FolderListSizeMode];
         }
         [userPrefs removeObjectForKey:folderFontKey];
     }
@@ -359,10 +360,26 @@ static NSString * const MA_FeedSourcesFolder_Name = @"Sources";
                                                          fromData:archive
                                                             error:NULL];
         if (font && font.pointSize <= 11.0) {
-            [userPrefs setInteger:VNAFeedListSizeModeTiny
-                           forKey:MAPref_FeedListSizeMode];
+            [userPrefs setInteger:VNAFolderListSizeModeTiny
+                           forKey:MAPref_FolderListSizeMode];
         }
         [userPrefs removeObjectForKey:folderListFontKey];
+    }
+
+    // Use ‑objectForKey: here, to determine whether the key is set.
+    if ([userPrefs objectForKey:feedListSizeModeKey]) {
+        NSInteger sizeMode = [userPrefs integerForKey:feedListSizeModeKey];
+        switch (sizeMode) {
+        case VNAFolderListSizeModeTiny:
+        case VNAFolderListSizeModeSmall:
+        case VNAFolderListSizeModeMedium:
+            [userPrefs setInteger:sizeMode
+                           forKey:MAPref_FolderListSizeMode];
+            break;
+        default:
+            break;
+        }
+        [userPrefs removeObjectForKey:feedListSizeModeKey];
     }
 }
 

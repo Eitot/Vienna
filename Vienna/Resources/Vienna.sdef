@@ -179,7 +179,7 @@
 		</class>
 	</suite>
 	<suite name="Vienna Suite" code="Vnna" description="Classes and commands for Vienna">
-		<enumeration name="feed list size mode" code="flsm">
+		<enumeration name="folder list size mode" code="flsm">
 			<enumerator name="small" code="tiny">
 				<cocoa integer-value="1"/>
 			</enumerator>
@@ -237,16 +237,20 @@
 			<property type="integer" name="filter by" code="flMO" description="Sets how articles are filtered in the display list">
 				<cocoa key="filterMode"/>
 			</property>
-			<!-- This property is obsolete -->
-			<property type="text" name="folder list font" code="flFn" description="The font used in the folder list pane" hidden="yes">
+			<!-- This property is obsolete and defined only for binary compatibility with existing scripts. -->
+			<property type="text" name="obsolete folder list font" code="flFn" description="Obsolete, use folder list font size instead." hidden="yes">
 				<cocoa key="folderListFont"/>
 			</property>
-			<!-- This property is obsolete -->
-			<property type="integer" name="folder list font size" code="flFS" description="The size of the font used in the folder list pane" hidden="yes">
+			<!-- This property is obsolete and defined only for binary compatibility with existing scripts. -->
+			<property type="integer" name="obsolete folder list font size" code="flFS" description="Obsolete, use folder list font size instead." hidden="yes">
 				<cocoa key="folderListFontSize"/>
 			</property>
-			<property type="feed list size mode" name="feed list font size" code="flSM" description="The size of the font used in the feed list (sidebar)">
-				<cocoa key="feedListSizeMode"/>
+			<!-- This property is deprecated and defined only for source compatibility with existing scripts. -->
+			<property type="folder list size mode" name="feed list font size" code="flSM" description="Deprecated, use folder list font size instead." hidden="yes">
+				<cocoa key="folderListSizeMode"/>
+			</property>
+			<property type="folder list size mode" name="folder list font size" code="flSM" description="The size of the font used in the folder list.">
+				<cocoa key="folderListSizeMode"/>
 			</property>
 			<property type="real" name="mark read interval" code="mrIN" description="The interval after an article is displayed before it is marked read">
 				<cocoa key="markReadInterval"/>

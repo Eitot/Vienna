@@ -20,7 +20,7 @@
 
 @import Cocoa;
 
-#import "FeedListConstants.h"
+#import "FolderListConstants.h"
 #import "FolderViewDelegate.h"
 
 NS_ASSUME_NONNULL_BEGIN
@@ -33,8 +33,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)new NS_UNAVAILABLE;
 
-@property (nonatomic) VNAFeedListSizeMode sizeMode;
-- (CGFloat)rowHeightForSize:(VNAFeedListSizeMode)sizeMode;
+@property (nonatomic) VNAFolderListSizeMode sizeMode;
+- (CGFloat)rowHeightForSize:(VNAFolderListSizeMode)sizeMode;
 
 - (void)reloadDataWhilePreservingSelection;
 - (void)reloadDataForRowIndexWhilePreservingSelection:(NSInteger)rowIndex;
