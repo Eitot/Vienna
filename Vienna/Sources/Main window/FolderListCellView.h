@@ -1,5 +1,5 @@
 //
-//  FeedListCellView.h
+//  FolderListCellView.h
 //  Vienna
 //
 //  Copyright 2021 Joshua Pore, 2021-2022 Eitot
@@ -19,15 +19,15 @@
 
 @import Cocoa;
 
-#import "FeedListConstants.h"
+#import "FolderListConstants.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-extern NSUserInterfaceItemIdentifier const VNAFeedListCellViewIdentifier;
-extern NSUserInterfaceItemIdentifier const VNAFeedListCellViewTextFieldIdentifier;
-extern NSUserInterfaceItemIdentifier const VNAFeedListCellViewCountButtonIdentifier;
+extern NSUserInterfaceItemIdentifier const VNAFolderListCellViewIdentifier;
+extern NSUserInterfaceItemIdentifier const VNAFolderListCellViewTextFieldIdentifier;
+extern NSUserInterfaceItemIdentifier const VNAFolderListCellViewCountButtonIdentifier;
 
-@interface VNAFeedListCellView : NSTableCellView
+@interface VNAFolderListCellView : NSTableCellView
 
 - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_DESIGNATED_INITIALIZER;
 
@@ -35,7 +35,7 @@ extern NSUserInterfaceItemIdentifier const VNAFeedListCellViewCountButtonIdentif
 - (instancetype)init NS_UNAVAILABLE;
 + (instancetype)new NS_UNAVAILABLE;
 
-@property (nonatomic) VNAFeedListSizeMode sizeMode;
+@property (nonatomic) VNAFolderListSizeMode sizeMode;
 @property (nonatomic) BOOL inProgress;
 @property (nonatomic) NSInteger unreadCount;
 @property (nonatomic) BOOL canShowUnreadCount;

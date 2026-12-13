@@ -107,6 +107,7 @@ NSString * const MAPref_SyncingAppId = @"SyncingAppId";
 NSString * const MAPref_SyncingAppKey = @"SyncingAppKey";
 NSString * const MAPref_AlwaysAcceptBetas = @"AlwayAcceptBetas";
 NSString * const MAPref_UserAgentName = @"UserAgentName";
+NSString * const MAPref_FolderListSizeMode = @"FolderListSizeMode";
 NSString * const MAPref_MenuEnableActionImages = @"NSMenuEnableActionImages";
 NSString * const MAPref_ShowUnreadCounts = @"ShowUnreadCounts";
 

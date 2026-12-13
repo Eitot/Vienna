@@ -1,5 +1,5 @@
 //
-//  FeedListCellView.m
+//  FolderListCellView.m
 //  Vienna
 //
 //  Copyright 2021 Joshua Pore, 2021-2022 Eitot
@@ -17,16 +17,16 @@
 //  limitations under the License.
 //
 
-#import "FeedListCellView.h"
+#import "FolderListCellView.h"
 
 #import <os/log.h>
 
-#define VNA_LOG os_log_create("--", "FeedListCellView")
+#define VNA_LOG os_log_create("--", "FolderListCellView")
 
 // These contants are defined in Interface Builder.
-NSUserInterfaceItemIdentifier const VNAFeedListCellViewIdentifier = @"FeedListCellView";
-NSUserInterfaceItemIdentifier const VNAFeedListCellViewTextFieldIdentifier = @"TextField";
-NSUserInterfaceItemIdentifier const VNAFeedListCellViewCountButtonIdentifier = @"CountButton";
+NSUserInterfaceItemIdentifier const VNAFolderListCellViewIdentifier = @"FolderListCellView";
+NSUserInterfaceItemIdentifier const VNAFolderListCellViewTextFieldIdentifier = @"TextField";
+NSUserInterfaceItemIdentifier const VNAFolderListCellViewCountButtonIdentifier = @"CountButton";
 
 // These constants were eyeballed from Apple's apps.
 static CGFloat const VNALeadingSpaceConstantTiny = 22.0;
@@ -41,7 +41,7 @@ static CGFloat const VNAFontSizeTiny = 12.0;
 static CGFloat const VNAFontSizeSmall = 13.0;
 static CGFloat const VNAFontSizeMedium = 15.0;
 
-@interface VNAFeedListCellView ()
+@interface VNAFolderListCellView ()
 
 @property (weak, nonatomic) IBOutlet NSStackView *stackView;
 @property (weak, nonatomic) IBOutlet NSLayoutConstraint *textFieldLeadingSpace;
@@ -56,7 +56,7 @@ static CGFloat const VNAFontSizeMedium = 15.0;
 
 @end
 
-@implementation VNAFeedListCellView
+@implementation VNAFolderListCellView
 
 // MARK: Initialization
 
@@ -97,7 +97,7 @@ static CGFloat const VNAFontSizeMedium = 15.0;
 
 // MARK: Accessors
 
-- (void)setSizeMode:(VNAFeedListSizeMode)sizeMode
+- (void)setSizeMode:(VNAFolderListSizeMode)sizeMode
 {
     _sizeMode = sizeMode;
     [self updateViewForSizeMode];
@@ -178,7 +178,7 @@ static CGFloat const VNAFontSizeMedium = 15.0;
 - (void)updateViewForSizeMode
 {
     switch (self.sizeMode) {
-    case VNAFeedListSizeModeTiny:
+    case VNAFolderListSizeModeTiny:
         self.textFieldLeadingSpace.constant = VNALeadingSpaceConstantTiny;
         self.iconHorizontalDistance.constant = VNAHorizontalDistanceConstantTiny;
         if (@available(macOS 11, *)) {
@@ -191,7 +191,7 @@ static CGFloat const VNAFontSizeMedium = 15.0;
             self.textField.font = [NSFont systemFontOfSize:VNAFontSizeTiny];
         }
         break;
-    case VNAFeedListSizeModeSmall:
+    case VNAFolderListSizeModeSmall:
         self.textFieldLeadingSpace.constant = VNALeadingSpaceConstantSmall;
         self.iconHorizontalDistance.constant = VNAHorizontalDistanceConstantSmall;
         self.unreadCountBaseline.active = NO;
@@ -203,7 +203,7 @@ static CGFloat const VNAFontSizeMedium = 15.0;
             self.textField.font = [NSFont systemFontOfSize:VNAFontSizeSmall];
         }
         break;
-    case VNAFeedListSizeModeMedium:
+    case VNAFolderListSizeModeMedium:
         self.textFieldLeadingSpace.constant = VNALeadingSpaceConstantMedium;
         self.iconHorizontalDistance.constant = VNAHorizontalDistanceConstantMedium;
         self.unreadCountBaseline.active = NO;

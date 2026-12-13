@@ -1375,7 +1375,7 @@ CA
                                                     </textFieldCell>
                                                     <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                                     <prototypeCellViews>
-                                                        <tableCellView identifier="FeedListCellView" id="SfX-xE-qxf" customClass="VNAFeedListCellView">
+                                                        <tableCellView identifier="FolderListCellView" id="SfX-xE-qxf" customClass="VNAFolderListCellView">
                                                             <rect key="frame" x="11" y="0.0" width="265" height="18"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                             <subviews>

@@ -108,7 +108,7 @@ extern NSString * const MAPref_UserAgentName;
 extern NSString * const MAPref_UseRelativeDates;
 extern NSString * const MAPref_ShowDetailsOnFeedCredentialsDialog;
 extern NSString * const MAPref_ShowEnclosureBar;
-extern NSString * const MAPref_FeedListSizeMode;
+extern NSString * const MAPref_FolderListSizeMode;
 extern NSString * const MAPref_ShowFeedsWithUnreadItemsInBold;
 extern NSString * const MAPref_MenuEnableActionImages;
 extern NSString * const MAPref_ShowUnreadCounts;

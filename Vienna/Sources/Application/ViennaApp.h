@@ -23,7 +23,7 @@
 @class Folder;
 @class Article;
 
-#import "FeedListConstants.h"
+#import "FolderListConstants.h"
 
 @interface ViennaApp : NSApplication
 
@@ -85,7 +85,7 @@
 @property (nonatomic) BOOL enableMinimumFontSize;
 @property (nonatomic) NSInteger refreshFrequency;
 @property (nonatomic, copy) NSString *displayStyle;
-@property (nonatomic) VNAFeedListSizeMode feedListSizeMode;
+@property (nonatomic) VNAFolderListSizeMode folderListSizeMode;
 @property (nonatomic, copy) NSString *articleListFontName;
 @property (nonatomic) NSInteger articleListFontSize;
 @property (nonatomic) BOOL statusBarVisible;

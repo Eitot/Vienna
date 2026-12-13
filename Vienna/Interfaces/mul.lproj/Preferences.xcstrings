@@ -1829,126 +1829,126 @@
       }
     },
     "dkm-xW-4If.title" : {
-      "comment" : "Class = \"NSButtonCell\"; title = \"Show website icons in the feed list\"; ObjectID = \"dkm-xW-4If\";",
+      "comment" : "Class = \"NSButtonCell\"; title = \"Show website icons in the folder list\"; ObjectID = \"dkm-xW-4If\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Zobrazovat v seznamu složek přizpůsobené ikonky"
           }
         },
         "da" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Vis hjemmesideikoner i feed-listen"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Websitesymbole in der Feedliste anzeigen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Show website icons in the feed list"
+            "value" : "Show website icons in the folder list"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Mostrar iconos de las fuentes en la lista de carpetas"
           }
         },
         "eu" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Erakutsi direktorioen irudiak direktorioen listan"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Afficher les icônes de flux dans la liste des dossiers"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Mostra immagini cartelle nell'elenco cartelle"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "フォルダリストでフォルダイメージを使用する"
           }
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "구독 목록에 아이콘 이미지 사용"
           }
         },
         "lt" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Rodyti prenumeratų paveikslėlius aplankų sąraše"
           }
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Toon symbolen van websites in de feedlijst"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Mostrar imagens de pastas na lista de pastas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Mostrar imagens das pastas na lista de fluxos"
           }
         },
         "ru" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Показывать изображения папок в списке папок"
           }
         },
         "sv" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Visa webbplatssymboler i flödeslistan"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Klasör imajlarını klasör listesinde göster"
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Показувати зображення стрічок у списку тек"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "在文件夹列表中显示文件夹图片"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "在檔案夾列表中顯示檔案夾影像"
           }
         }
@@ -5815,60 +5815,60 @@
       }
     },
     "Sxj-Uk-jhk.title" : {
-      "comment" : "Class = \"NSTextFieldCell\"; title = \"Feed list font size:\"; ObjectID = \"Sxj-Uk-jhk\";",
+      "comment" : "Class = \"NSTextFieldCell\"; title = \"Folder list font size:\"; ObjectID = \"Sxj-Uk-jhk\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "da" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Feed-liste skriftstørrelse:"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Schriftgröße für Feedliste:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Feed list font size:"
+            "value" : "Folder list font size:"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Tamaño de texto de la lista de fuentes:"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Taille de police de la liste des flux :"
           }
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Lettergrootte feedlijst:"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Tamanho da letra dos fluxos:"
           }
         },
         "sv" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Typsnittsstorlek för flödeslistan:"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "源料列表字體大小"
           }
         }
