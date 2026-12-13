@@ -370,16 +370,7 @@
 
 - (VNAFolderListSizeMode)folderListSizeMode
 {
-    NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
-    NSInteger sizeMode = [defaults integerForKey:MAPref_FolderListSizeMode];
-    switch (sizeMode) {
-    case VNAFolderListSizeModeTiny:
-    case VNAFolderListSizeModeSmall:
-    case VNAFolderListSizeModeMedium:
-        return sizeMode;
-    default:
-        return VNAFolderListSizeModeDefault;
-    }
+    return Preferences.standardPreferences.folderListSizeMode;
 }
 
 - (void)setFolderListSizeMode:(VNAFolderListSizeMode)folderListSizeMode
@@ -392,8 +383,7 @@
     default:
         return;
     }
-    NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
-    [defaults setInteger:folderListSizeMode forKey:MAPref_FolderListSizeMode];
+    Preferences.standardPreferences.folderListSizeMode = folderListSizeMode;
 }
 
 - (NSString *)articleListFontName

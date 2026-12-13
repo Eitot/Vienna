@@ -20,6 +20,8 @@
 
 @import Cocoa;
 
+#import "FolderListConstants.h"
+
 @class SearchMethod;
 
 NS_ASSUME_NONNULL_BEGIN
@@ -92,6 +94,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy) NSString *displayStyle;
 -(void)setDisplayStyle:(NSString *)newStyle withNotification:(BOOL)flag;
 @property (nonatomic) CGFloat textSizeMultiplier;
+
+// Folder list size mode
+@property (nonatomic) VNAFolderListSizeMode folderListSizeMode;
 
 // Article list font
 @property (nonatomic) NSFont *articleListFont;

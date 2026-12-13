@@ -93,8 +93,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
 	// Initially size the outline view column to be the correct width
 	[self.outlineView sizeLastColumnToFit];
 
-    NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
-    [self updateCellSize:[userDefaults integerForKey:MAPref_FolderListSizeMode]];
+    [self updateCellSize:Preferences.standardPreferences.folderListSizeMode];
 
 	// Register for dragging
 	[self.outlineView registerForDraggedTypes:@[VNAPasteboardTypeFolderList, VNAPasteboardTypeWebURLsWithTitles, NSPasteboardTypeString]];
@@ -119,6 +118,7 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
 	[nc addObserver:self selector:@selector(handleAutoSortFoldersTreeChange:) name:MA_Notify_AutoSortFoldersTreeChange object:nil];
     [nc addObserver:self selector:@selector(handleOpenReaderFolderChange:) name:MA_Notify_OpenReaderFolderChange object:nil];
 
+    NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
     [userDefaults addObserver:self
                    forKeyPath:MAPref_FolderListSizeMode
                       options:0
@@ -1074,13 +1074,8 @@ static void *VNAFoldersTreeObserverContext = &VNAFoldersTreeObserverContext;
         return;
     }
 
-    NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
-    if ([object isNotEqualTo:userDefaults]) {
-        return;
-    }
-
     if ([keyPath isEqualToString:MAPref_FolderListSizeMode]) {
-        [self updateCellSize:[userDefaults integerForKey:MAPref_FolderListSizeMode]];
+        [self updateCellSize:Preferences.standardPreferences.folderListSizeMode];
         return;
     }
     if ([keyPath isEqualToString:MAPref_ShowFeedsWithUnreadItemsInBold]) {
