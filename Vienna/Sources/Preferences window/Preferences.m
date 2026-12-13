@@ -870,6 +870,24 @@ static NSString * const MA_FeedSourcesFolder_Name = @"Sources";
 	}
 }
 
+- (VNAFolderListSizeMode)folderListSizeMode
+{
+    NSInteger sizeMode = [userPrefs integerForKey:MAPref_FolderListSizeMode];
+    switch (sizeMode) {
+    case VNAFolderListSizeModeTiny:
+    case VNAFolderListSizeModeSmall:
+    case VNAFolderListSizeModeMedium:
+        return sizeMode;
+    default:
+        return VNAFolderListSizeModeDefault;
+    }
+}
+
+- (void)setFolderListSizeMode:(VNAFolderListSizeMode)folderListSizeMode
+{
+    [userPrefs setInteger:folderListSizeMode forKey:MAPref_FolderListSizeMode];
+}
+
 - (NSFont *)articleListFont
 {
     NSData *archive = [self objectForKey:MAPref_ArticleListFont];
