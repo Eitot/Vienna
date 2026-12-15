@@ -5400,6 +5400,18 @@
         }
       }
     },
+    "PiC-sI-8UN.title" : {
+      "comment" : "Class = \"NSMenuItem\"; title = \"Ask at next download\"; ObjectID = \"PiC-sI-8UN\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ask at next download"
+          }
+        }
+      }
+    },
     "pLH-VU-z2d.title" : {
       "comment" : "Class = \"NSMenuItem\"; title = \"Every 2 hours\"; ObjectID = \"pLH-VU-z2d\";",
       "extractionState" : "extracted_with_value",

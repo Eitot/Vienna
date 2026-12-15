@@ -20,7 +20,7 @@
 
 @import Cocoa;
 
-@interface GeneralPreferencesViewController : NSViewController <NSOpenSavePanelDelegate>
+@interface GeneralPreferencesViewController : NSViewController
 
 // Action functions
 -(IBAction)changeCheckFrequency:(id)sender;
@@ -29,7 +29,6 @@
 -(IBAction)changeOpenLinksInBackground:(id)sender;
 -(IBAction)changeOpenLinksInExternalBrowser:(id)sender;
 -(IBAction)changeExpireDuration:(id)sender;
--(IBAction)changeDownloadFolder:(id)sender;
 -(IBAction)changeNewArticlesNotificationBounce:(id)sender;
 -(IBAction)changeMarkReadBehaviour:(id)sender;
 -(IBAction)changeShowAppInMenuBar:(id)sender;

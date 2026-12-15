@@ -469,6 +469,29 @@ static NSString * const MA_FeedSourcesFolder_Name = @"Sources";
 	}
 }
 
+- (nullable VNAFileAccess *)downloadsFolderAccess
+{
+    NSData *data = [userPrefs objectForKey:MAPref_DownloadsFolderBookmark];
+    if (data) {
+        VNAFileAccess *resource =
+            [[VNAFileAccess alloc] initWithBookmarkData:data
+                                                  error:NULL];
+        if (resource.didRefreshBookmarkData) {
+            [userPrefs setObject:resource.bookmarkData
+                          forKey:MAPref_DownloadsFolderBookmark];
+        }
+        return resource;
+    } else {
+        return nil;
+    }
+}
+
+- (void)setDownloadsFolderAccess:(nullable VNAFileAccess *)downloadsFolderAccess
+{
+    [userPrefs setObject:downloadsFolderAccess.bookmarkData
+                  forKey:MAPref_DownloadsFolderBookmark];
+}
+
 /* backTrackQueueSize
  * Returns the length of the back track queue.
  */

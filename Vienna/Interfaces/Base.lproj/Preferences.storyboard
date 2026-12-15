@@ -828,21 +828,26 @@
                                     <gridCell row="4ed-Yn-iO9" column="d5X-pS-6iy" id="nZ6-Zw-RvH">
                                         <popUpButton key="contentView" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Aw4-0j-7h9">
                                             <rect key="frame" x="160" y="26" width="176" height="25"/>
-                                            <popUpButtonCell key="cell" type="push" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="CXe-aF-iLH" id="Fvw-QL-Jga">
+                                            <popUpButtonCell key="cell" type="push" title="Ask at next download" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" tag="2" imageScaling="proportionallyDown" inset="2" selectedItem="PiC-sI-8UN" id="Fvw-QL-Jga">
                                                 <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
                                                 <font key="font" metaFont="menu"/>
                                                 <menu key="menu" id="3Di-sX-ys8">
                                                     <items>
-                                                        <menuItem state="on" id="CXe-aF-iLH"/>
-                                                        <menuItem isSeparatorItem="YES" id="FUw-xb-ICZ">
-                                                            <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                                        <menuItem tag="1" id="CXe-aF-iLH">
+                                                            <modifierMask key="keyEquivalentModifierMask"/>
                                                         </menuItem>
-                                                        <menuItem title="Other…" id="nSW-3T-Zoh"/>
+                                                        <menuItem isSeparatorItem="YES" id="FUw-xb-ICZ"/>
+                                                        <menuItem title="Ask at next download" state="on" tag="2" id="PiC-sI-8UN">
+                                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                                        </menuItem>
+                                                        <menuItem title="Other…" tag="3" id="nSW-3T-Zoh">
+                                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                                        </menuItem>
                                                     </items>
                                                 </menu>
                                             </popUpButtonCell>
                                             <connections>
-                                                <action selector="changeDownloadFolder:" target="T2z-OK-VtO" id="YXa-tp-RKh"/>
+                                                <action selector="changeDownloadsFolder:" target="T2z-OK-VtO" id="YXa-tp-RKh"/>
                                             </connections>
                                         </popUpButton>
                                     </gridCell>

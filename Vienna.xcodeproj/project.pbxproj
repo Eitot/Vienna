@@ -161,6 +161,7 @@
 		F61CEA661F039E57009C878E /* ButtonToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61CEA651F039E56009C878E /* ButtonToolbarItem.swift */; };
 		F61CEA681F03F277009C878E /* RepresentingToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61CEA671F03F277009C878E /* RepresentingToolbarItem.swift */; };
 		F6209C5A23D3FFA700D5537D /* Vienna.sdef in Resources */ = {isa = PBXBuildFile; fileRef = F6209C5923D3FFA700D5537D /* Vienna.sdef */; };
+		F6239EB830D28F8100617F97 /* DownloadsFolderPicker.m in Sources */ = {isa = PBXBuildFile; fileRef = F6239EB730D28F8100617F97 /* DownloadsFolderPicker.m */; };
 		F62581451E29B90B0035E43C /* SearchPanel.xib in Resources */ = {isa = PBXBuildFile; fileRef = F62581441E29B90A0035E43C /* SearchPanel.xib */; };
 		F626F5F424A76B9100D3AAD8 /* Preferences.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F626F5F624A76B9100D3AAD8 /* Preferences.storyboard */; };
 		F6278E5F2EE6F05F00F05464 /* MainWindowViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6278E5E2EE6F05F00F05464 /* MainWindowViewController.swift */; };
@@ -181,7 +182,7 @@
 		F6786BB72C709880005B985B /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F6786BB62C709880005B985B /* InfoPlist.xcstrings */; };
 		F6832F631F10C4C9007920D4 /* ExportAccessoryViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6832F651F10C4C9007920D4 /* ExportAccessoryViewController.xib */; };
 		F685D24C292460210097C0D3 /* Predicates.strings in Resources */ = {isa = PBXBuildFile; fileRef = F685D24A292460210097C0D3 /* Predicates.strings */; };
-		F68792872700A678009B7BB5 /* SecurityScopedBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68792862700A678009B7BB5 /* SecurityScopedBookmark.swift */; };
+		F68792872700A678009B7BB5 /* FileAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68792862700A678009B7BB5 /* FileAccess.swift */; };
 		F689820A281DD62B0010F4C5 /* XMLFeed.m in Sources */ = {isa = PBXBuildFile; fileRef = F6898209281DD62B0010F4C5 /* XMLFeed.m */; };
 		F68DEBF82A35091600421FAB /* DispatchTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68DEBF72A35091600421FAB /* DispatchTimer.swift */; };
 		F68F85C42C53956200E3E91C /* Plugin.m in Sources */ = {isa = PBXBuildFile; fileRef = F68F85C32C53956200E3E91C /* Plugin.m */; };
@@ -504,6 +505,8 @@
 		F61CEA671F03F277009C878E /* RepresentingToolbarItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; lineEnding = 0; path = RepresentingToolbarItem.swift; sourceTree = "<group>"; };
 		F6209C5923D3FFA700D5537D /* Vienna.sdef */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; lineEnding = 0; path = Vienna.sdef; sourceTree = "<group>"; usesTabs = 1; };
 		F6232EF72B4B402F00D01D2A /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/Predicates.strings; sourceTree = "<group>"; };
+		F6239EB630D28F8100617F97 /* DownloadsFolderPicker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DownloadsFolderPicker.h; sourceTree = "<group>"; };
+		F6239EB730D28F8100617F97 /* DownloadsFolderPicker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DownloadsFolderPicker.m; sourceTree = "<group>"; };
 		F62581441E29B90A0035E43C /* SearchPanel.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SearchPanel.xib; sourceTree = "<group>"; };
 		F626F5F524A76B9100D3AAD8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Preferences.storyboard; sourceTree = "<group>"; };
 		F6278E5E2EE6F05F00F05464 /* MainWindowViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowViewController.swift; sourceTree = "<group>"; };
@@ -536,7 +539,7 @@
 		F6786BB62C709880005B985B /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		F6832F641F10C4C9007920D4 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/ExportAccessoryViewController.xib; sourceTree = "<group>"; };
 		F685D24B292460210097C0D3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Base; path = Base.lproj/Predicates.strings; sourceTree = "<group>"; };
-		F68792862700A678009B7BB5 /* SecurityScopedBookmark.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SecurityScopedBookmark.swift; sourceTree = "<group>"; };
+		F68792862700A678009B7BB5 /* FileAccess.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileAccess.swift; sourceTree = "<group>"; };
 		F6879288270117AF009B7BB5 /* WKWebViewConfiguration+Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "WKWebViewConfiguration+Private.h"; sourceTree = "<group>"; };
 		F6898208281DD62B0010F4C5 /* XMLFeed.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = XMLFeed.h; sourceTree = "<group>"; };
 		F6898209281DD62B0010F4C5 /* XMLFeed.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XMLFeed.m; sourceTree = "<group>"; };
@@ -1276,7 +1279,6 @@
 				F672876724A2D2170043432F /* UpdatePreferencesViewController.m */,
 				0349813F1A20701600014F29 /* AdvancedPreferencesViewController.h */,
 				034981401A20701600014F29 /* AdvancedPreferencesViewController.m */,
-				F68792862700A678009B7BB5 /* SecurityScopedBookmark.swift */,
 			);
 			path = "Preferences window";
 			sourceTree = "<group>";
@@ -1329,6 +1331,8 @@
 		F6D7FEDE1F1CE135004F095A /* Alerts */ = {
 			isa = PBXGroup;
 			children = (
+				F6239EB630D28F8100617F97 /* DownloadsFolderPicker.h */,
+				F6239EB730D28F8100617F97 /* DownloadsFolderPicker.m */,
 				F6094E311F10107800677D3B /* ExportAccessoryViewController.swift */,
 				43502867165DE9DF0018EDB7 /* FeedCredentials.h */,
 				43502868165DE9DF0018EDB7 /* FeedCredentials.m */,
@@ -1429,6 +1433,7 @@
 				F64C2CCB1E83825D00ED4E04 /* DateFormatterExtension.m */,
 				F6164C571E32A6660086261C /* DisclosureView.h */,
 				F6164C581E32A6660086261C /* DisclosureView.m */,
+				F68792862700A678009B7BB5 /* FileAccess.swift */,
 				AA60237E08C298FB002CFD06 /* HelperFunctions.h */,
 				AA60237F08C298FB002CFD06 /* HelperFunctions.m */,
 				AAFAF3FB088056D800DAFF04 /* Keychain.h */,
@@ -1934,7 +1939,7 @@
 				F61CEA661F039E57009C878E /* ButtonToolbarItem.swift in Sources */,
 				F69743EB2ADAC49D006C5BBC /* UserNotificationCenterDelegate.swift in Sources */,
 				F6B059E42961D0DD00F6E31B /* JSONFeedParser.swift in Sources */,
-				F68792872700A678009B7BB5 /* SecurityScopedBookmark.swift in Sources */,
+				F68792872700A678009B7BB5 /* FileAccess.swift in Sources */,
 				F6094E331F10107800677D3B /* ExportAccessoryViewController.swift in Sources */,
 				F61901882E0F16B000A7A200 /* FilterBarViewController.m in Sources */,
 				F69743ED2ADAC4A2006C5BBC /* UserNotificationRequest.swift in Sources */,
@@ -1985,6 +1990,7 @@
 				435028B1165DE9E00018EDB7 /* SearchMethod.m in Sources */,
 				F6CAA5AA2C5D901600590858 /* FeedSourcePlugin.m in Sources */,
 				435028B2165DE9E00018EDB7 /* SearchPanel.m in Sources */,
+				F6239EB830D28F8100617F97 /* DownloadsFolderPicker.m in Sources */,
 				435028B3165DE9E00018EDB7 /* EnclosureView.m in Sources */,
 				2FDF6FC8218A289A002F77E9 /* Tab.swift in Sources */,
 				435028B6165DE9E00018EDB7 /* TreeNode.m in Sources */,

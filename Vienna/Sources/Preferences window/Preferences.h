@@ -21,6 +21,7 @@
 @import Cocoa;
 
 @class SearchMethod;
+@class VNAFileAccess;
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -44,6 +45,9 @@ NS_ASSUME_NONNULL_BEGIN
 // Path to default database
 -(NSString *)defaultDatabase;
 -(void)setDefaultDatabase:(NSString *)newDatabase;
+
+// A file access object for the downloads folder.
+@property (nullable, nonatomic) VNAFileAccess *downloadsFolderAccess;
 
 // Read-only internal settings
 @property (nonatomic, readonly) NSInteger backTrackQueueSize;

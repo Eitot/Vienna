@@ -6011,6 +6011,9 @@
         }
       }
     },
+    "Choose a folder for saving downloaded files." : {
+      "comment" : "Message at the top of an open panel"
+    },
     "Clear Recent Searches" : {
       "localizations" : {
         "cs" : {
@@ -24774,7 +24777,7 @@
         }
       }
     },
-    "This folder cannot be chosen because you don’t have permission." : {
+    "This folder can’t be selected because you don’t have permission." : {
       "comment" : "Message text of a modal alert",
       "localizations" : {
         "da" : {

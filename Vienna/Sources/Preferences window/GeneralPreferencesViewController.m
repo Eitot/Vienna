@@ -24,13 +24,19 @@
 @import UniformTypeIdentifiers;
 
 #import "Constants.h"
-#import "NSFileManager+Paths.h"
+#import "DownloadsFolderPicker.h"
 #import "Preferences.h"
 #import "Vienna-Swift.h"
 
 #define VNA_LOG os_log_create("--", "GeneralPreferencesViewController")
 
+static NSInteger const VNADownloadsFolderMenuItemTag = 1;
+static NSInteger const VNAAskAtNextDownloadMenuItemTag = 2;
+static NSInteger const VNASelectDownloadsFolderMenuItemTag = 3;
+
 @interface GeneralPreferencesViewController ()
+
+@property (nullable, nonatomic) VNAFileAccess *downloadsFolderAccess;
 
 -(void)initializePreferences;
 // -(void)selectUserDefaultFont:(NSString *)name size:(int)size control:(NSPopUpButton *)control sizeControl:(NSComboBox *)sizeControl;
@@ -97,33 +103,14 @@
     [expireDuration selectItemAtIndex:[expireDuration indexOfItemWithTag:prefs.autoExpireDuration]];
     
     // Set download folder
-    [self updateDownloadsPopUp:NSFileManager.defaultManager.vna_downloadsDirectory.path];
-
-    NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
-    NSData *data = [userDefaults dataForKey:MAPref_DownloadsFolderBookmark];
-    if (data) {
-        BOOL bookmarkDataIsStale = NO;
-        NSError *bookmarkInitError;
-        VNASecurityScopedBookmark *bookmark =
-            [[VNASecurityScopedBookmark alloc] initWithBookmarkData:data
-                                                bookmarkDataIsStale:&bookmarkDataIsStale
-                                                              error:&bookmarkInitError];
-        if (!bookmarkInitError) {
-            if (bookmarkDataIsStale) {
-                NSError *bookmarkResolveError;
-                NSData *bookmarkData =
-                    [VNASecurityScopedBookmark bookmarkDataFromFileURL:bookmark.resolvedURL
-                                                                 error:&bookmarkResolveError];
-                if (!bookmarkResolveError) {
-                    [userDefaults setObject:bookmarkData
-                                     forKey:MAPref_DownloadsFolderBookmark];
-                }
-            }
-
-            [self updateDownloadsPopUp:bookmark.resolvedURL.path];
-        }
+    VNAFileAccess *downloadsFolderAccess = prefs.downloadsFolderAccess;
+    if (downloadsFolderAccess) {
+        self.downloadsFolderAccess = downloadsFolderAccess;
+        [self updateDownloadsPopUp:downloadsFolderAccess.fileURL.path];
+    } else {
+        downloadFolder.itemArray.firstObject.hidden = YES;
     }
-    
+
     // Set whether the application is shown in the menu bar
     showAppInMenuBar.state = prefs.showAppInStatusBar ? NSControlStateValueOn : NSControlStateValueOff;
     
@@ -281,33 +268,42 @@
 /* changeDownloadFolder
  * Bring up the folder browser to pick a new download folder.
  */
--(IBAction)changeDownloadFolder:(id)sender
+- (IBAction)changeDownloadsFolder:(NSPopUpButton *)sender
 {
-    NSOpenPanel *openPanel = [NSOpenPanel openPanel];
-    openPanel.delegate = self;
-    openPanel.canChooseFiles = NO;
-    openPanel.canChooseDirectories = YES;
-    openPanel.canCreateDirectories = YES;
-    openPanel.allowsMultipleSelection = NO;
-    openPanel.prompt = NSLocalizedString(@"Select",
-                                         @"Label of a button on an open panel");
+    switch (sender.selectedTag) {
+    // This case can only be valid if the previous downloads folder is selected
+    // again after the user selected the "Ask at next download" option before.
+    case VNADownloadsFolderMenuItemTag: {
+        NSAssert(self.downloadsFolderAccess, @"downloadsFolderAccess cannot be nil");
+        VNAFileAccess *folderAccess = self.downloadsFolderAccess;
+        Preferences.standardPreferences.downloadsFolderAccess = folderAccess;
+        return;
+    }
+    case VNAAskAtNextDownloadMenuItemTag:
+        Preferences.standardPreferences.downloadsFolderAccess = nil;
+        return;
 
-    openPanel.directoryURL = NSFileManager.defaultManager.vna_downloadsDirectory;
-    [openPanel beginSheetModalForWindow:self.view.window
-                      completionHandler:^(NSInteger returnCode) {
-        if (returnCode == NSModalResponseOK) {
-            NSError *error = nil;
-            NSData *data = [VNASecurityScopedBookmark bookmarkDataFromFileURL:openPanel.URL
-                                                                        error:&error];
-            if (!error) {
-                NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
-                [userDefaults setObject:data forKey:MAPref_DownloadsFolderBookmark];
-                [self updateDownloadsPopUp:openPanel.URL.path];
-            }
-        } else if (returnCode == NSModalResponseCancel) {
-            [self->downloadFolder selectItemAtIndex:0];
+    case VNASelectDownloadsFolderMenuItemTag:
+        break;
+
+    default:
+        return;
+    }
+
+    VNADownloadsFolderPicker *picker = [[VNADownloadsFolderPicker alloc] init];
+    picker.initialURL = self.downloadsFolderAccess.fileURL;
+    VNAFileAccess *folderAccess = [picker chooseFolder];
+    if (folderAccess) {
+        self.downloadsFolderAccess = folderAccess;
+        [self updateDownloadsPopUp:folderAccess.fileURL.path];
+        Preferences.standardPreferences.downloadsFolderAccess = folderAccess;
+    } else {
+        if (Preferences.standardPreferences.downloadsFolderAccess) {
+            [self->downloadFolder selectItemWithTag:VNADownloadsFolderMenuItemTag];
+        } else {
+            [self->downloadFolder selectItemWithTag:VNAAskAtNextDownloadMenuItemTag];
         }
-    }];
+    }
 }
 
 /* updateDownloadsPopUp
@@ -323,6 +319,9 @@
     downloadPathItem.title = [[NSFileManager defaultManager] displayNameAtPath:downloadFolderPath];
     downloadPathItem.image = pathImage;
 
+    if (downloadPathItem.isHidden) {
+        downloadPathItem.hidden = NO;
+    }
     [downloadFolder selectItemAtIndex:0];
 }
 
@@ -468,30 +467,6 @@
 -(void)dealloc
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
-}
-
-// MARK: - NSOpenSavePanelDelegate
-
-- (BOOL)panel:(id)sender shouldEnableURL:(NSURL *)url {
-    NSFileManager *fileManager = NSFileManager.defaultManager;
-    return [fileManager isWritableFileAtPath:url.path];
-}
-
-- (BOOL)panel:(id)sender validateURL:(NSURL *)url error:(NSError **)outError {
-    NSFileManager *fileManager = NSFileManager.defaultManager;
-    BOOL isWritable = [fileManager isWritableFileAtPath:url.path];
-    if (!isWritable) {
-        NSString *str = NSLocalizedString(@"This folder cannot be chosen "
-                                          "because you don’t have permission.",
-                                          @"Message text of a modal alert");
-        NSDictionary *userInfoDict = @{NSLocalizedDescriptionKey: str};
-        if (outError) {
-            *outError = [NSError errorWithDomain:NSCocoaErrorDomain
-                                            code:NSFileWriteNoPermissionError
-                                        userInfo:userInfoDict];
-        }
-    }
-    return isWritable;
 }
 
 @end
