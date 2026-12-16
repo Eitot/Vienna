@@ -56,12 +56,6 @@
     return [NSArray arrayWithArray:appPaths];
 }
 
-- (NSString *)vna_defaultHandlerApplicationForFile:(NSString *)filePath {
-    NSURL *fileURL = [NSURL fileURLWithPath:filePath];    
-    NSURL *appURL = [[NSWorkspace sharedWorkspace] URLForApplicationToOpenURL:fileURL];
-    return [appURL path];
-}
-
 // Generate Open With menu for a given file. If no target and action are provided, we use our own.
 // If no menu is supplied as parameter, a new menu is created and returned.
 - (NSMenu *)vna_openWithMenuForFile:(NSString *)path target:(id)t action:(SEL)s menu:(NSMenu *)menu {
@@ -81,7 +75,9 @@
     [submenu setTitle:path]; // Used by selector
     
     // Add menu item for default app
-    NSString *defaultApp = [self vna_defaultHandlerApplicationForFile:path];
+    NSURL *fileURL = [NSURL fileURLWithPath:path isDirectory:NO];
+    NSURL *appURL = [NSWorkspace.sharedWorkspace URLForApplicationToOpenURL:fileURL];
+    NSString *defaultApp = appURL.path;
     NSString *displayName = [[[NSFileManager defaultManager] displayNameAtPath:defaultApp] stringByDeletingPathExtension];
     NSString *defaultAppName = [NSString stringWithFormat:NSLocalizedString(@"%@ (default)", @"Appended to application name in Open With menu"), displayName];
     

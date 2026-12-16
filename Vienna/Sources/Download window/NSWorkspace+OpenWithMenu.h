@@ -33,7 +33,6 @@
 @interface NSWorkspace (Additions)
 
 - (NSArray *)vna_handlerApplicationsForFile:(NSString *)filePath;
-- (NSString *)vna_defaultHandlerApplicationForFile:(NSString *)filePath;
 - (NSMenu *)vna_openWithMenuForFile:(NSString *)path
                              target:(id)target
                              action:(SEL)selector
