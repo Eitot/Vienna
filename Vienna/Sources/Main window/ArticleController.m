@@ -1151,8 +1151,15 @@ static void *VNAArticleControllerObserverContext = &VNAArticleControllerObserver
 - (IBAction)downloadEnclosure:(nullable id)sender
 {
     for (Article *article in self.markedArticleRange) {
-        if (article.hasEnclosure) {
-            [DownloadManager.sharedInstance downloadFileFromURL:article.enclosure];
+        if (!article.hasEnclosure) {
+            continue;
+        }
+        NSString *urlString = article.enclosure;
+        if (urlString) {
+            NSURL *url = [NSURL URLWithString:urlString];
+            if (url) {
+                [DownloadManager.sharedInstance downloadFileAtURL:url];
+            }
         }
     }
 }

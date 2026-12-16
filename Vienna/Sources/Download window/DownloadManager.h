@@ -21,24 +21,28 @@
 @import Cocoa;
 
 @class DownloadItem;
-
-@interface DownloadManager : NSObject <NSURLSessionDownloadDelegate>
+@class VNAFileAccess;
 
 NS_ASSUME_NONNULL_BEGIN
+
+@interface DownloadManager : NSObject
 
 @property (class, readonly, nonatomic) DownloadManager *sharedInstance NS_SWIFT_NAME(shared);
 
 @property (readonly, nonatomic) NSArray<DownloadItem *> *downloadsList;
 @property (readonly, nonatomic) BOOL hasActiveDownloads;
 
-+ (nullable NSString *)fullpathForDownloadedURL:(NSString *)urlString;
-+ (NSString *)fullDownloadPath:(NSString *)filename;
-
 - (void)clearList;
 - (void)cancelItem:(DownloadItem *)item;
 - (void)removeItem:(DownloadItem *)item;
-- (void)downloadFileFromURL:(NSString * _Nullable)url;
-- (void)downloadFileFromURL:(NSString * _Nullable)url withFilename:(NSString * _Nullable)filename;
+
+// The user will be asked to choose a downloads folder, if necessary.
+- (void)downloadFileAtURL:(NSURL *)url;
+- (void)downloadFileAtURL:(NSURL *)url suggestedFilename:(NSString *)filename;
+
+// This method will return nil if the user has not chosen a downloads folder,
+// if the file was not found or if no file URL could be retrieved.
+- (nullable VNAFileAccess *)fileAccessForDownloadURL:(NSURL *)url;
 
 @end
 

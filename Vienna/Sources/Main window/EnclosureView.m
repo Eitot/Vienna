@@ -25,9 +25,9 @@
 #import "Constants.h"
 #import "DownloadManager.h"
 #import "DSClickableURLTextField.h"
-#import "NSWorkspace+OpenWithMenu.h"
 #import "HelperFunctions.h"
 #import "GeneratedAssetSymbols.h"
+#import "Vienna-Swift.h"
 
 @interface EnclosureView ()
 
@@ -118,15 +118,19 @@
 
 	// Find the file's likely location in Finder and see if it is already there.
 	// We'll set the options in the pane based on whether the file is there or not.
-	NSString * destPath = [DownloadManager fullpathForDownloadedURL:enclosureURLString];
-	if (destPath == nil) {
+    DownloadManager *downloadManager = DownloadManager.sharedInstance;
+    VNAFileAccess *fileAccess = [downloadManager fileAccessForDownloadURL:enclosureUrl];
+    if (!fileAccess) {
 		[downloadButton setTitle:NSLocalizedString(@"Download", nil)];
 		[downloadButton sizeToFit];
 		downloadButton.action = @selector(downloadFile:);
 		[filenameLabel setStringValue:NSLocalizedString(@"This article contains an enclosed file.", nil)];
 	} else {
-		NSString * appPath = [[NSWorkspace sharedWorkspace] vna_defaultHandlerApplicationForFile:destPath];
-        NSString *displayName = [[[NSFileManager defaultManager] displayNameAtPath:appPath] stringByDeletingPathExtension];
+        NSWorkspace *workspace = NSWorkspace.sharedWorkspace;
+        NSFileManager *fileManager = NSFileManager.defaultManager;
+        NSURL *appURL = [workspace URLForApplicationToOpenURL:fileAccess.fileURL];
+        NSString *displayName = [fileManager displayNameAtPath:appURL.path];
+        displayName = [displayName stringByDeletingPathExtension];
         [downloadButton setTitle:[NSString stringWithFormat:NSLocalizedString(@"Open with %@", "Name the application which should open a file"), displayName]];
         [downloadButton sizeToFit];
         downloadButton.action = @selector(openFile:);
@@ -158,7 +162,13 @@
  */
 -(IBAction)downloadFile:(id)sender
 {
-	[[DownloadManager sharedInstance] downloadFileFromURL:enclosureURLString];
+    NSString *urlString = enclosureURLString;
+    if (urlString) {
+        NSURL *url = [NSURL URLWithString:urlString];
+        if (url) {
+            [DownloadManager.sharedInstance downloadFileAtURL:url];
+        }
+    }
 }
 
 /* openFile
@@ -166,10 +176,14 @@
  */
 -(IBAction)openFile:(id)sender
 {
-    NSString * destPath = [DownloadManager fullpathForDownloadedURL:enclosureURLString];
-
-    NSURL *url = [NSURL fileURLWithPath:destPath];
-    [NSWorkspace.sharedWorkspace openURL:url];
+    NSURL *url = [NSURL URLWithString:enclosureURLString];
+    if (url) {
+        DownloadManager *downloadManager = DownloadManager.sharedInstance;
+        VNAFileAccess *fileAccess = [downloadManager fileAccessForDownloadURL:url];
+        if (fileAccess) {
+            [NSWorkspace.sharedWorkspace openURL:fileAccess.fileURL];
+        }
+    }
 }
 
 /* drawRect

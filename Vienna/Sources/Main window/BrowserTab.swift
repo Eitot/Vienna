@@ -373,8 +373,15 @@ extension BrowserTab: WKNavigationDelegate {
             decisionHandler(.allow)
         } else {
             decisionHandler(.cancel)
-            let filename = navigationResponse.response.suggestedFilename
-            DownloadManager.shared.downloadFile(fromURL: url?.absoluteString, withFilename: filename)
+
+            guard let url = navigationResponse.response.url else {
+                return
+            }
+            if let filename = navigationResponse.response.suggestedFilename {
+                DownloadManager.shared.downloadFile(at: url, suggestedFilename: filename)
+            } else {
+                DownloadManager.shared.downloadFile(at: url)
+            }
         }
     }
 

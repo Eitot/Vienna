@@ -23,7 +23,7 @@
 #import "AppController+Notifications.h"
 #import "Constants.h"
 #import "DownloadItem.h"
-#import "NSFileManager+Paths.h"
+#import "DownloadsFolderPicker.h"
 #import "NSKeyedUnarchiver+Compatibility.h"
 #import "Preferences.h"
 #import "Vienna-Swift.h"
@@ -33,9 +33,11 @@
 static NSString * const VNAUserNotificationFileDownloadThreadIdentifier = @"FileDownloadThreadIdentifier";
 static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFroms";
 
-@interface DownloadManager ()
+static void *VNADownloadManagerObserverContext = &VNADownloadManagerObserverContext;
 
-// Private properties
+@interface DownloadManager () <NSURLSessionDownloadDelegate>
+
+@property (nullable, nonatomic) VNAFileAccess *downloadsFolderAccess;
 @property NSMutableArray<DownloadItem *> *downloads;
 @property NSURLSession *session;
 
@@ -55,9 +57,9 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
     return _sharedDownloadManager;
 }
 
-- (instancetype)init {
+- (instancetype)init
+{
     self = [super init];
-
     if (self) {
         _downloads = [[NSMutableArray alloc] init];
         NSURLSessionConfiguration *config;
@@ -65,13 +67,27 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
         _session = [NSURLSession sessionWithConfiguration:config
                                                  delegate:self
                                             delegateQueue:nil];
-    }
 
+        Preferences *preferences = Preferences.standardPreferences;
+        _downloadsFolderAccess = preferences.downloadsFolderAccess;
+
+        NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
+        [userDefaults addObserver:self
+                       forKeyPath:MAPref_DownloadsFolderBookmark
+                          options:0
+                          context:VNADownloadManagerObserverContext];
+    }
     return self;
 }
 
-- (void)dealloc {
+- (void)dealloc
+{
     [self.session invalidateAndCancel];
+
+    NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
+    [userDefaults removeObserver:self
+                      forKeyPath:MAPref_DownloadsFolderBookmark
+                         context:VNADownloadManagerObserverContext];
 }
 
 // MARK: Accessors
@@ -159,21 +175,35 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
 }
 
 // Downloads a file from the specified URL.
-- (void)downloadFileFromURL:(NSString *)url {
-    if (!url) {
-        return;
-    }
-    NSString *filename = [NSURL URLWithString:url].lastPathComponent;
-    [self downloadFileFromURL:url withFilename:filename];
+- (void)downloadFileAtURL:(NSURL *)url
+{
+    NSString *filename = url.lastPathComponent;
+    [self downloadFileAtURL:url suggestedFilename:filename];
 }
 
 // Downloads a file from the specified URL to specified filename
-- (void)downloadFileFromURL:(NSString *)url withFilename:(NSString *)filename {
+- (void)downloadFileAtURL:(NSURL *)url suggestedFilename:(NSString *)filename
+{
     if (!url || !filename) {
         return;
     }
-    NSString *destPath = [DownloadManager fullDownloadPath:filename];
-    NSURLRequest *request = [NSURLRequest requestWithURL:[NSURL URLWithString:url]
+
+    VNAFileAccess *folderAccess = self.downloadsFolderAccess;
+    // If the user has not chosen a downloads folder, ask the user now.
+    if (!folderAccess) {
+        VNADownloadsFolderPicker *picker = [[VNADownloadsFolderPicker alloc] init];
+        VNAFileAccess *folderAccess = [picker chooseFolder];
+        if (folderAccess) {
+            folderAccess = folderAccess;
+            Preferences.standardPreferences.downloadsFolderAccess = folderAccess;
+        } else {
+            // Perhaps show another alert?
+            return;
+        }
+    }
+
+    NSURL *fileURL = [folderAccess.fileURL URLByAppendingPathComponent:filename];
+    NSURLRequest *request = [NSURLRequest requestWithURL:url
                                              cachePolicy:NSURLRequestUseProtocolCachePolicy
                                          timeoutInterval:60.0];
     NSURLSessionDownloadTask *task = [self.session downloadTaskWithRequest:request];
@@ -181,7 +211,7 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
     DownloadItem *item = [[DownloadItem alloc] init];
     item.state = DownloadStateInit;
     item.downloadTask = task;
-    item.filename = destPath;
+    item.filename = fileURL.path;
     [self.downloads insertObject:item atIndex:0];
 
     [task resume];
@@ -198,88 +228,53 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
     return nil;
 }
 
-// Given a filename, returns the fully qualified path to where the file will be
-// downloaded by using the user's preferred download folder. If that folder is
-// absent then we default to downloading to the desktop instead.
-+ (NSString *)fullDownloadPath:(NSString *)filename {
-    NSFileManager *fileManager = NSFileManager.defaultManager;
-    NSURL *downloadFolderURL = fileManager.vna_downloadsDirectory;
-    NSUserDefaults *userDefaults = NSUserDefaults.standardUserDefaults;
-    NSData *data = [userDefaults dataForKey:MAPref_DownloadsFolderBookmark];
-
-    if (data) {
-        BOOL bookmarkDataIsStale = NO;
-        NSError *bookmarkInitError;
-        VNASecurityScopedBookmark *bookmark =
-            [[VNASecurityScopedBookmark alloc] initWithBookmarkData:data
-                                                bookmarkDataIsStale:&bookmarkDataIsStale
-                                                              error:&bookmarkInitError];
-        if (!bookmarkInitError) {
-            if (bookmarkDataIsStale) {
-                NSError *bookmarkResolveError;
-                NSData *bookmarkData =
-                    [VNASecurityScopedBookmark bookmarkDataFromFileURL:bookmark.resolvedURL
-                                                                 error:&bookmarkResolveError];
-                if (!bookmarkResolveError) {
-                    [userDefaults setObject:bookmarkData
-                                     forKey:MAPref_DownloadsFolderBookmark];
-                }
-            }
-
-            downloadFolderURL = bookmark.resolvedURL;
-        }
+// Looks up the specified URL in the workspace to determine if it has been
+// downloaded.
+- (nullable VNAFileAccess *)fileAccessForDownloadURL:(NSURL *)url
+{
+    VNAFileAccess *folderAccess = self.downloadsFolderAccess;
+    if (!folderAccess) {
+        return nil;
     }
 
-    NSString *downloadPath = downloadFolderURL.path;
-    BOOL isDir = YES;
-
-    if (![fileManager fileExistsAtPath:downloadPath isDirectory:&isDir] || !isDir) {
-        downloadPath = fileManager.vna_downloadsDirectory.path;
+    NSString *shortname = url.lastPathComponent;
+    NSURL *expectedURL = [folderAccess.fileURL URLByAppendingPathComponent:shortname];
+    if ([[self originFromMetadata:expectedURL] isEqualToString:url.absoluteString]) {
+        return [[VNAFileAccess alloc] initWithFileURL:expectedURL error:NULL];
     }
 
-    return [downloadPath stringByAppendingPathComponent:filename];
-}
-
-// Looks up the specified URL in the workspace to determine if it has been downloaded
-+ (nullable NSString *)fullpathForDownloadedURL:(NSString *)urlString {
-    NSString *shortname = [NSURL URLWithString:urlString].lastPathComponent;
-    NSString *expectedPath = [DownloadManager fullDownloadPath:shortname];
-    if ([[DownloadManager originFromMetadata:expectedPath] isEqualToString:urlString]) {
-        return expectedPath;
-    }
-
-    NSString *directoryPath = [expectedPath substringWithRange:NSMakeRange(0, expectedPath.length - shortname.length)];
-    NSString *extension = [expectedPath pathExtension];
+    NSString *extension = expectedURL.pathExtension;
     if  (![extension isEqualToString:@""]) {
         shortname = [shortname substringWithRange:NSMakeRange(0, shortname.length - extension.length -1)];
         extension = [NSString stringWithFormat:@".%@", extension];
     }
-    NSFileManager *fileManager = [NSFileManager defaultManager];
-    NSArray *files = [fileManager contentsOfDirectoryAtPath:directoryPath error:nil];
+    NSFileManager *fileManager = NSFileManager.defaultManager;
+    NSArray<NSString *> *files = [fileManager contentsOfDirectoryAtPath:folderAccess.fileURL.path
+                                                                  error:NULL];
 
-    NSString * name = nil;
     for (NSString *file in files) {
         if ([file hasPrefix:shortname] && [file hasSuffix:extension]) {
-            NSString *fullpath = [directoryPath stringByAppendingString:file];
-            if ([[DownloadManager originFromMetadata:fullpath] isEqualToString:urlString]) {
-                name = fullpath;
-                continue;
+            NSURL *fullURL = [folderAccess.fileURL URLByAppendingPathComponent:file];
+            if ([[self originFromMetadata:fullURL] isEqualToString:url.absoluteString]) {
+                return [[VNAFileAccess alloc] initWithFileURL:fullURL
+                                                        error:NULL];
             }
         }
     }
-    return name;
+    return nil;
 }
 
 // MARK: Private methods
 
-+ (nullable NSString *)originFromMetadata:(NSString *)filePath
+- (nullable NSString *)originFromMetadata:(NSURL *)url
 {
+    const char *filePath = url.fileSystemRepresentation;
     // Retrieve the metadata length
-    ssize_t size = getxattr(filePath.fileSystemRepresentation, whereFromAttributeName, NULL, 0, 0, 0);
+    ssize_t size = getxattr(filePath, whereFromAttributeName, NULL, 0, 0, 0);
     if (size > 0) {
         void *buffer = malloc(size);
         // retrieve the metadata
-        ssize_t read = getxattr(filePath.fileSystemRepresentation, whereFromAttributeName, buffer, size, 0, 0);
+        ssize_t read = getxattr(filePath, whereFromAttributeName, buffer, size, 0, 0);
         if (read < 0) {
             free(buffer);
             return nil;
@@ -289,7 +284,7 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
                                       freeWhenDone:YES];
         id plist = [NSPropertyListSerialization propertyListWithData:data
                                                              options:NSPropertyListImmutable
-                                                              format:NULL
+                                                              format:nil
                                                                error:NULL];
         if ([plist isKindOfClass:[NSArray class]]) {
             id lastObject = ((NSArray *)plist).lastObject;
@@ -347,7 +342,7 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
                 return;
             }
             VNAUserNotificationRequest *request =
-                [[VNAUserNotificationRequest alloc] initWithIdentifier:item.fileURL.absoluteString
+                [[VNAUserNotificationRequest alloc] initWithIdentifier:item.filename
                                                                  title:title];
             // Use a thread identifier to group all file download notifications
             // (this can be disabled by the user in System Settings).
@@ -372,6 +367,28 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
     }];
 }
 
+// MARK: - NSKeyValueObserving
+
+- (void)observeValueForKeyPath:(nullable NSString *)keyPath
+                      ofObject:(nullable id)object
+                        change:(nullable NSDictionary<NSKeyValueChangeKey, id> *)change
+                       context:(nullable void *)context
+{
+    if (context != VNADownloadManagerObserverContext) {
+        [super observeValueForKeyPath:keyPath
+                             ofObject:object
+                               change:change
+                              context:context];
+        return;
+    }
+
+    if ([keyPath isEqualToString:MAPref_DownloadsFolderBookmark]) {
+        Preferences *preferences = Preferences.standardPreferences;
+        self.downloadsFolderAccess = preferences.downloadsFolderAccess;
+        return;
+    }
+}
+
 // MARK: - NSURLSessionDownloadDelegate
 
 - (void)URLSession:(NSURLSession *)session
@@ -394,8 +411,12 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
 
 - (void)URLSession:(NSURLSession *)session
                  downloadTask:(NSURLSessionDownloadTask *)downloadTask
-    didFinishDownloadingToURL:(NSURL *)location {
+    didFinishDownloadingToURL:(NSURL *)location
+{
     dispatch_sync(dispatch_get_main_queue(), ^{
+        if (!self.downloadsFolderAccess) {
+            return;
+        }
         DownloadItem *item = [self itemForSessionTask:downloadTask];
 
         // Detect any collision with an existing file
@@ -417,8 +438,9 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
             item.filename = destinationName;
         }
 
+        NSURL *destinationURL = [NSURL fileURLWithPath:destinationName];
         [NSFileManager.defaultManager moveItemAtURL:location
-                                              toURL:item.fileURL
+                                              toURL:destinationURL
                                               error:nil];
 
         // write metadata describing where the file was obtained from
@@ -431,31 +453,23 @@ static const char *whereFromAttributeName = "com.apple.metadata:kMDItemWhereFrom
         size_t size = value.length;
         int options = XATTR_NOFOLLOW | 0; // create or replace the attribute, do not follow symbolic links
         setxattr(destinationName.fileSystemRepresentation, whereFromAttributeName, value.bytes, size, 0, options);
-
-        // notify
-        item.state = DownloadStateCompleted;
-        [self notifyDownloadItemChange:item];
-        [self archiveDownloadsList];
-        [NSNotificationCenter.defaultCenter postNotificationName:MA_Notify_DownloadCompleted
-                                                          object:item.filename.lastPathComponent];
-        [self deliverUserNotificationForDownloadItem:item];
     });
 }
 
 - (void)URLSession:(NSURLSession *)session
                     task:(NSURLSessionTask *)task
-    didCompleteWithError:(NSError *)error {
-    // Only handle errors here, since a successful completion should call the
-    // method -URLSession:session:downloadTask:didFinishDownloadingToURL: too.
-    if (!error) {
-        return;
-    }
-
+    didCompleteWithError:(NSError *)error
+{
     dispatch_sync(dispatch_get_main_queue(), ^{
         DownloadItem *item = [self itemForSessionTask:task];
-        item.state = DownloadStateFailed;
+        item.state = error ? DownloadStateFailed : DownloadStateCompleted;
         [self notifyDownloadItemChange:item];
         [self archiveDownloadsList];
+        if (!error) {
+            [NSNotificationCenter.defaultCenter
+                postNotificationName:MA_Notify_DownloadCompleted
+                              object:item.filename.lastPathComponent];
+        }
         [self deliverUserNotificationForDownloadItem:item];
     });
 }

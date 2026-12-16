@@ -37,6 +37,5 @@ typedef NS_ENUM(NSInteger, DownloadState) {
 @property (readonly, nonatomic) NSImage *image;
 
 @property (nonatomic) NSURLSessionDownloadTask *downloadTask;
-@property (readonly, nonatomic) NSURL *fileURL;
 
 @end
