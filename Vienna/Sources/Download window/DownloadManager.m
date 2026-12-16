@@ -126,43 +126,6 @@ static void *VNADownloadManagerObserverContext = &VNADownloadManagerObserverCont
     [self archiveDownloadsList];
 }
 
-// Archive the downloads list to the preferences.
-- (void)archiveDownloadsList {
-    NSData *data = [NSKeyedArchiver archivedDataWithRootObject:[self.downloads copy]
-                                         requiringSecureCoding:YES
-                                                         error:NULL];
-
-    if (data) {
-        [Preferences.standardPreferences setObject:data
-                                            forKey:MAPref_DownloadItemList];
-    }
-}
-
-// Unarchive the downloads list from the preferences.
-- (void)unarchiveDownloadsList {
-    Preferences *preferences = Preferences.standardPreferences;
-    NSData *archive = [preferences objectForKey:MAPref_DownloadItemList];
-
-    if (!archive) {
-        return;
-    }
-
-    NSArray<DownloadItem *> *items = nil;
-    Class cls = [DownloadItem class];
-    items = [NSKeyedUnarchiver vna_unarchivedArrayOfObjectsOfClass:cls
-                                                          fromData:archive];
-
-    if (items) {
-        [self.downloads addObjectsFromArray:items];
-    }
-}
-
-// Remove the specified item from the list.
-- (void)removeItem:(DownloadItem *)item {
-    [self.downloads removeObject:item];
-    [self archiveDownloadsList];
-}
-
 // Abort the specified item and remove it from the list
 - (void)cancelItem:(DownloadItem *)item {
     if (item.downloadTask) {
@@ -170,6 +133,13 @@ static void *VNADownloadManagerObserverContext = &VNADownloadManagerObserverCont
     }
     item.state = DownloadStateCancelled;
     [self notifyDownloadItemChange:item];
+    [self.downloads removeObject:item];
+    [self archiveDownloadsList];
+}
+
+// Remove the specified item from the list.
+- (void)removeItem:(DownloadItem *)item
+{
     [self.downloads removeObject:item];
     [self archiveDownloadsList];
 }
@@ -217,17 +187,6 @@ static void *VNADownloadManagerObserverContext = &VNADownloadManagerObserverCont
     [task resume];
 }
 
-- (DownloadItem *)itemForSessionTask:(NSURLSessionTask *)task {
-    NSInteger index = self.downloads.count - 1;
-    while (index >= 0) {
-        DownloadItem *item = self.downloads[index--];
-        if (item.downloadTask == task) {
-            return item;
-        }
-    }
-    return nil;
-}
-
 // Looks up the specified URL in the workspace to determine if it has been
 // downloaded.
 - (nullable VNAFileAccess *)fileAccessForDownloadURL:(NSURL *)url
@@ -266,6 +225,38 @@ static void *VNADownloadManagerObserverContext = &VNADownloadManagerObserverCont
 
 // MARK: Private methods
 
+// Archive the downloads list to the preferences.
+- (void)archiveDownloadsList
+{
+    NSData *data =
+        [NSKeyedArchiver archivedDataWithRootObject:[self.downloads copy]
+                              requiringSecureCoding:YES
+                                              error:NULL];
+    if (data) {
+        [Preferences.standardPreferences setObject:data
+                                            forKey:MAPref_DownloadItemList];
+    }
+}
+
+// Unarchive the downloads list from the preferences.
+- (void)unarchiveDownloadsList
+{
+    Preferences *preferences = Preferences.standardPreferences;
+    NSData *archive = [preferences objectForKey:MAPref_DownloadItemList];
+
+    if (!archive) {
+        return;
+    }
+
+    Class cls = [DownloadItem class];
+    NSArray<DownloadItem *> *items =
+        [NSKeyedUnarchiver vna_unarchivedArrayOfObjectsOfClass:cls
+                                                      fromData:archive];
+    if (items) {
+        [self.downloads addObjectsFromArray:items];
+    }
+}
+
 - (nullable NSString *)originFromMetadata:(NSURL *)url
 {
     const char *filePath = url.fileSystemRepresentation;
@@ -291,6 +282,18 @@ static void *VNADownloadManagerObserverContext = &VNADownloadManagerObserverCont
             if ([lastObject isKindOfClass:[NSString class]]) {
                 return lastObject;
             }
+        }
+    }
+    return nil;
+}
+
+- (DownloadItem *)itemForSessionTask:(NSURLSessionTask *)task
+{
+    NSInteger index = self.downloads.count - 1;
+    while (index >= 0) {
+        DownloadItem *item = self.downloads[index--];
+        if (item.downloadTask == task) {
+            return item;
         }
     }
     return nil;
