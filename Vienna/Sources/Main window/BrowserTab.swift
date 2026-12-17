@@ -377,6 +377,30 @@ extension BrowserTab: WKNavigationDelegate {
             guard let url = navigationResponse.response.url else {
                 return
             }
+            let alert = NSAlert()
+            alert.messageText = String(
+                format: NSLocalizedString(
+                    "Vienna can’t display the content of “%@”. Would you like to download the content instead?",
+                    comment: "Message text of an alert"
+                ),
+                url.lastPathComponent.isEmpty ? url.absoluteString : url.lastPathComponent
+            )
+            alert.addButton(
+                withTitle: NSLocalizedString(
+                    "Download",
+                    comment: "Title of a button on an alert"
+                )
+            )
+            alert.addButton(
+                withTitle: NSLocalizedString(
+                    "cancel.button",
+                    value: "Cancel",
+                    comment: "Title of a button on an alert"
+                )
+            )
+            if alert.runModal() != .alertFirstButtonReturn {
+                return
+            }
             if let filename = navigationResponse.response.suggestedFilename {
                 DownloadManager.shared.downloadFile(at: url, suggestedFilename: filename)
             } else {

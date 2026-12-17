@@ -8785,6 +8785,7 @@
       }
     },
     "Download" : {
+      "comment" : "Title of a button on an alert",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -25673,6 +25674,9 @@
           }
         }
       }
+    },
+    "Vienna can’t display the content of “%@”. Would you like to download the content instead?" : {
+      "comment" : "Message text of an alert"
     },
     "Vienna cannot open the file \"%@\" because it moved since you downloaded it." : {
       "localizations" : {
