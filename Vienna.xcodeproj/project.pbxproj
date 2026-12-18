@@ -555,6 +555,12 @@
 		F69743EE2ADAC4A7006C5BBC /* UserNotificationResponse.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserNotificationResponse.swift; sourceTree = "<group>"; };
 		F698E6FF29E9D1CA00D49475 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Predicates.strings; sourceTree = "<group>"; };
 		F69964F61F13029500FC8493 /* OverlayStatusBar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OverlayStatusBar.swift; sourceTree = "<group>"; };
+		F69C517C30D58D6B00B4CDAB /* AUTHORS.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = AUTHORS.txt; sourceTree = "<group>"; };
+		F69C517D30D58D6B00B4CDAB /* autorevision */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = autorevision; sourceTree = "<group>"; };
+		F69C517E30D58D6B00B4CDAB /* autorevision.asciidoc */ = {isa = PBXFileReference; lastKnownFileType = text; path = autorevision.asciidoc; sourceTree = "<group>"; };
+		F69C517F30D58D6B00B4CDAB /* COPYING.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = COPYING.md; sourceTree = "<group>"; };
+		F69C518030D58D6B00B4CDAB /* NEWS */ = {isa = PBXFileReference; lastKnownFileType = text; path = NEWS; sourceTree = "<group>"; };
+		F69C518130D58D6B00B4CDAB /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F69EA3942DAC3B7800A97F71 /* DownloadListCellView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DownloadListCellView.h; sourceTree = "<group>"; };
 		F69EA3952DAC3B7800A97F71 /* DownloadListCellView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DownloadListCellView.m; sourceTree = "<group>"; };
 		F6A179D226B82BE3008DDA42 /* NSFileManagerExtensionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSFileManagerExtensionTests.swift; sourceTree = "<group>"; };
@@ -993,6 +999,7 @@
 		F63B7D701F1CD001002F71BF /* External */ = {
 			isa = PBXGroup;
 			children = (
+				F69C518230D58D6B00B4CDAB /* autorevision */,
 				43501F8E165DBCCB0018EDB7 /* DSClickableURLTextField */,
 				3A171BDF210B551A00B80FBB /* TRVSURLSessionOperation */,
 			);
@@ -1052,6 +1059,19 @@
 				F69743EE2ADAC4A7006C5BBC /* UserNotificationResponse.swift */,
 			);
 			path = UserNotifications;
+			sourceTree = "<group>";
+		};
+		F69C518230D58D6B00B4CDAB /* autorevision */ = {
+			isa = PBXGroup;
+			children = (
+				F69C517C30D58D6B00B4CDAB /* AUTHORS.txt */,
+				F69C517D30D58D6B00B4CDAB /* autorevision */,
+				F69C517E30D58D6B00B4CDAB /* autorevision.asciidoc */,
+				F69C517F30D58D6B00B4CDAB /* COPYING.md */,
+				F69C518030D58D6B00B4CDAB /* NEWS */,
+				F69C518130D58D6B00B4CDAB /* README.md */,
+			);
+			path = autorevision;
 			sourceTree = "<group>";
 		};
 		F6A7DDCB1E470E980017BE5E /* Vienna Help */ = {
